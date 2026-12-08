@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUBET | Real Cricket. Real Strategy.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08120f;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#101f19;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #244333}
+.logo{font-size:27px;font-weight:900;color:#20d58a;letter-spacing:2px}
+.tag{font-size:10px;color:#b8c9bf;margin-top:4px}
+.menu{color:#20d58a;font-size:13px}
+main{padding:18px;max-width:700px;margin:auto}
+.hero{padding:25px 20px;background:linear-gradient(135deg,#123e2b,#091b14);border-radius:16px;margin:10px 0 22px}
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero p{color:#c4d8cc;line-height:1.5}
+.heading{font-size:19px;margin:24px 0 13px}
+.match{background:#14251d;border:1px solid #294737;border-radius:13px;padding:17px;margin-bottom:12px}
+.teams{display:flex;justify-content:space-between;font-weight:bold;font-size:17px}
+.meta{font-size:12px;color:#a9beb1;margin:12px 0}
+button{border:0;border-radius:8px;padding:12px 16px;background:#20c982;color:#062016;font-weight:bold;cursor:pointer}
+.secondary{background:#263c30;color:white}
+.players{display:flex;justify-content:space-between;align-items:center;background:#14251d;padding:12px;border-radius:9px;margin:8px 0;gap:8px}
+.players small{color:#a9beb1}
+.players button{padding:9px 12px}
+select{background:#14251d;color:white;padding:12px;border:1px solid #345342;border-radius:8px;width:100%;margin:8px 0 15px}
+.panel{background:#101f19;border-radius:13px;padding:16px;margin:15px 0}
+.stat{color:#20d58a;font-weight:bold}
+footer{text-align:center;padding:25px;color:#81958a;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">TRUBET</div>
+  <div class="tag">REAL CRICKET. REAL STRATEGY.</div>
+ </div>
+ <div class="menu">FANTASY CRICKET</div>
+</header>
+
+<main>
+<section class="hero">
+ <h1>Welcome to TRUBET 🏏</h1>
+ <p>Think like a cricket expert. Build your dream XI. Compete through your cricket knowledge.</p>
+ <button onclick="showMatches()">Explore Matches</button>
+</section>
+
+<section id="home">
+ <h2 class="heading">Upcoming Matches</h2>
+ <div class="match">
+  <div class="teams"><span>IND 🇮🇳</span><span>VS</span><span>AUS 🇦🇺</span></div>
+  <div class="meta">Sample T20 Match · Demonstration data</div>
+  <button onclick="openBuilder()">Create Your Team</button>
+ </div>
+ <div class="panel">
+  <h3>Your Fantasy Dashboard</h3>
+  <p>Selected Players: <span class="stat" id="count">0 / 11</span></p>
+  <p>Virtual Credits: <span class="stat" id="credits">100</span></p>
+  <p id="saved">No team created yet.</p>
+ </div>
+</section>
+
+<section id="builder" class="hidden">
+ <h2 class="heading">Build Your Dream XI</h2>
+ <p class="meta">Choose exactly 11 players within 100 virtual credits.</p>
+ <div class="panel">
+  Selected: <span class="stat" id="selected">0 / 11</span>
+  <br><br>
+  Remaining credits: <span class="stat" id="remaining">100</span>
+ </div>
+ <div id="playerList"></div>
+ <h3 class="heading">Choose Captain</h3>
+ <select id="captain"></select>
+ <h3 class="heading">Choose Vice-Captain</h3>
+ <select id="vice"></select>
+ <button onclick="saveTeam()">Save Fantasy Team</button>
+ <button class="secondary" onclick="showMatches()">Back</button>
+</section>
+
+</main>
+<footer>
+TRUBET © 2026 · Free-to-play fantasy cricket demonstration.
+<br>All match and player data shown here is fictional sample data.
+</footer>
+
+<script>
+const players=[
+["Virat Sharma","BAT",10],["Rohit Verma","BAT",9],
+["Arjun Patel","BAT",9],["Dev Kumar","BAT",8],
+["Sam Wilson","WK",9],["Karan Mehta","WK",8],
+["Hardik Singh","AR",10],["Ravindra Das","AR",9],
+["Glenn Miller","AR",9],["Jasprit Rao","BOWL",9],
+["Mohammed Khan","BOWL",8],["Kuldeep Roy","BOWL",8],
+["Pat Anderson","BOWL",9],["David Smith","BAT",8],
+["Alex Brown","BAT",8],["Mitchell Green","AR",9],
+["Josh Taylor","BOWL",8],["Ben Carter","WK",8],
+["Steve Martin","AR",8],["Adam Wilson","BOWL",7],
+["Rahul Shah","BAT",7],["Chris Lee","BOWL",7]
+];
+let chosen=[];
+function showMatches(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("builder").classList.add("hidden");
+}
+function openBuilder(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("builder").classList.remove("hidden");
+ render();
+}
+function render(){
+ let list=document.getElementById("playerList");
+ list.innerHTML="";
+ players.forEach((p,i)=>{
+ let active=chosen.includes(i);
+ list.innerHTML+=`<div class="players">
+ <div><b>${p[0]}</b><br><small>${p[1]} · ${p[2]} credits</small></div>
+ <button class="${active?'secondary':''}" onclick="toggle(${i})">${active?'Remove':'Select'}</button>
+ </div>`;
+ });
+ update();
+}
+function toggle(i){
+ if(chosen.includes(i)){
+ chosen=chosen.filter(x=>x!==i);
+ }else{
+ if(chosen.length>=11){alert("You can select only 11 players.");return;}
+ if(chosen.reduce((s,x)=>s+players[x][2],0)+players[i][2]>100){alert("Virtual credit limit exceeded.");return;}
+ chosen.push(i);
+ }
+ render();
+}
+function update(){
+ let credits=chosen.reduce((s,x)=>s+players[x][2],0);
+ document.getElementById("count").textContent=chosen.length+" / 11";
+ document.getElementById("selected").textContent=chosen.length+" / 11";
+ document.getElementById("credits").textContent=100-credits;
+ document.getElementById("remaining").textContent=100-credits;
+ let options=chosen.map(i=>`<option value="${i}">${players[i][0]}</option>`).join("");
+ document.getElementById("captain").innerHTML=options;
+ document.getElementById("vice").innerHTML=options;
+}
+function saveTeam(){
+ if(chosen.length!==11){alert("Please select exactly 11 players.");return;}
+ let c=document.getElementById("captain").value;
+ let v=document.getElementById("vice").value;
+ if(c===v){alert("Choose different captain and vice-captain.");return;}
+ document.getElementById("saved").textContent="Your team is saved! Captain: "+players[c][0]+". Vice-captain: "+players[v][0]+".";
+ alert("Your TRUBET fantasy team has been saved!");
+ showMatches();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+
+{
+  "id": "/trubet/",
+  "name": "TRUBET – Real Cricket. Real Strategy.",
+  "short_name": "TRUBET",
+  "description": "TRUBET is a free-to-play fantasy cricket strategy platform. Build your virtual cricket team, select your captain and vice-captain, manage virtual credits, and test your cricket knowledge. No real-money betting, deposits, or withdrawals.",
+  "start_url": "/trubet/",
+  "scope": "/trubet/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07110d",
+  "theme_color": "#07110d",
+  "categories": [
+    "sports",
+    "games",
+    "entertainment"
+  ]
+}
